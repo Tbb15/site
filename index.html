@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תומר ברש בירם – צלם אלטרנטיבי</title>
+<meta name="description" content="תומר ברש בירם, צלם אלטרנטיבי. צילום הופעות ואירועים – גלריה והזמנת צילום.">
+<style>
+@font-face{font-family:Maisty;src:url(fonts/Maisty.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Heshbon;src:url(fonts/heshbon-regular-alefalefalef.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Heshbon;src:url(fonts/heshbon-bold-alefalefalef.otf) format("opentype");font-weight:700;font-display:swap}
+:root{
+  --ink:#1a0a26;      /* סגול כמעט שחור */
+  --plum:#2d1048;     /* סגול */
+  --purple:#5a2394;
+  --red:#7d1226;      /* אדום כהה */
+  --orange:#f2661c;
+  --yellow:#ffc629;
+  --cream:#fff0d4;
+  --font:Heshbon,system-ui,sans-serif;        /* טקסט רגיל: עברית Heshbon, אנגלית פונט המערכת */
+  --display:Maisty,Heshbon,system-ui,sans-serif; /* כותרות באנגלית ולחצנים: Maisty */
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 17px/1.7 var(--font);overflow-x:hidden;overflow-x:clip}
+/* גרגר עדין על הכל */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+button{font-family:inherit}
+
+/* ===== כפתורים ===== */
+.btn{display:inline-block;font:700 1.15rem/1 var(--display);padding:16px 30px;border:3px solid var(--ink);background:var(--yellow);color:var(--ink);
+  box-shadow:5px 5px 0 var(--ink);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s;letter-spacing:.02em}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.o{background:var(--orange)}
+.btn.r{background:var(--red);color:var(--cream)}
+.btn.p{background:var(--purple);color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:4px 4px 0 var(--orange)}
+.btn:disabled{opacity:.5;pointer-events:none}
+
+/* ===== פתיחה ===== */
+#hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--ink);display:flex;align-items:flex-end;justify-content:center;direction:ltr;text-align:center}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1s ease,transform 5s linear}
+.slides img.on{opacity:1;transform:scale(1.06)}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(26,10,38,.95) 0%,rgba(26,10,38,.55) 38%,rgba(26,10,38,.25) 70%,rgba(26,10,38,.5) 100%),rgba(90,35,148,.22)}
+.hero-in{position:relative;z-index:2;padding:0 20px clamp(48px,9vh,90px);max-width:1300px}
+.hero-in h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(2.7rem,10vw,6.6rem);line-height:.95;letter-spacing:-.02em;color:var(--yellow);
+  text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--ink)}
+.hero-in .sub{margin:22px 0 34px;font-size:clamp(1.1rem,3vw,1.8rem);color:var(--cream);letter-spacing:.14em;font-family:var(--display);font-weight:400}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--orange);z-index:3}
+@keyframes fill{to{width:100%}}
+
+/* ===== כללי לסקשנים ===== */
+section.blk{padding:clamp(64px,10vw,120px) 20px}
+.wrap{max-width:1150px;margin:auto}
+h2{display:inline-block;margin:0 0 40px;font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;font-weight:700;color:var(--yellow);text-shadow:3px 3px 0 var(--red);position:relative;padding-bottom:14px}
+h2::after{content:"";position:absolute;right:0;bottom:0;width:90px;height:7px;background:var(--orange)}
+
+/* ===== עליי ===== */
+#about{background:var(--plum);position:relative}
+#about::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(135deg,var(--orange) 0 14px,var(--ink) 14px 28px)}
+.about{display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:clamp(32px,6vw,80px);align-items:center;direction:ltr}
+.about .txt{direction:rtl;text-align:right}
+.about .txt p{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.85;margin:0 0 18px;max-width:34ch}
+.frame{position:relative;aspect-ratio:4/5;transform:rotate(-2deg);margin:14px}
+.frame::before{content:"";position:absolute;inset:0;background:var(--orange);transform:translate(16px,16px);border:3px solid var(--ink)}
+.frame .slides{position:absolute;inset:0;border:4px solid var(--cream);background:var(--ink);overflow:hidden;z-index:1}
+.frame .slides img.on{transform:scale(1.04)}
+
+/* ===== גלריה ===== */
+#gallery{background:var(--ink)}
+.gal-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:8px}
+.gal-top h2{margin-bottom:24px}
+.gal-top .btn{margin-bottom:24px;padding:12px 22px;font-size:.95rem}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
+.album{position:relative;aspect-ratio:4/5;border:3px solid var(--cream);background:var(--plum);box-shadow:7px 7px 0 var(--orange);cursor:pointer;transition:transform .15s,box-shadow .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.album:nth-child(3n+1){transform:rotate(-.8deg)}.album:nth-child(3n+2){transform:rotate(.6deg);box-shadow:7px 7px 0 var(--yellow)}.album:nth-child(3n){transform:rotate(-.3deg);box-shadow:7px 7px 0 var(--red)}
+.album img{width:100%;height:100%;object-fit:cover;display:block}
+.album .lbl{position:absolute;right:-10px;bottom:16px;background:var(--yellow);color:var(--ink);padding:6px 16px 8px;font-weight:700;font-size:1.1rem;border:2px solid var(--ink);transform:rotate(-2deg);line-height:1.3}
+.album .lbl small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
+@media (hover:hover){.album:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 var(--orange)}}
+#grid{columns:2 150px;column-gap:10px}
+@media(min-width:700px){#grid{columns:3}}@media(min-width:1000px){#grid{columns:4}}
+.ph{break-inside:avoid;margin-bottom:10px;background:var(--plum);cursor:pointer;position:relative;transition:transform .18s,box-shadow .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ph img{width:100%;height:auto;display:block}
+@media (hover:hover){.ph:hover{transform:scale(1.045);z-index:2;box-shadow:6px 6px 0 var(--orange)}}
+.empty{color:var(--cream);opacity:.7;text-align:center;padding:40px 10px;border:2px dashed var(--purple)}
+#more{display:block;margin:28px auto 0}
+
+/* ===== הזמנה ===== */
+#book{background:var(--red);position:relative}
+#book::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(135deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+#book .head{text-align:center}
+#book h2{text-shadow:3px 3px 0 var(--ink)}#book h2::after{right:50%;margin-right:-45px;background:var(--yellow)}
+.card{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--yellow);padding:clamp(20px,4vw,34px);max-width:640px;margin:0 auto}
+label{display:block;font-weight:700;font-size:.95rem;color:var(--purple);margin:20px 0 6px}
+label:first-child{margin-top:0}
+input{width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:400 1rem var(--font)}
+input:focus{outline:3px solid var(--orange);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tbox{border:2px solid var(--ink);background:#fff;padding:8px 14px 6px;cursor:pointer}
+.tbox:focus-within{outline:3px solid var(--orange);outline-offset:1px}
+.tbox span{display:block;font-size:.8rem;font-weight:700;color:var(--purple)}
+.tbox input{border:0;padding:2px 0 0;font-size:1.7rem;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;cursor:pointer;font-family:var(--font)}
+.tbox input:focus{outline:0}
+.durtxt{text-align:center;margin:12px 0 0;font-weight:700;color:var(--red);min-height:1.7em}
+.locrow{display:flex;gap:10px}
+.locrow input{flex:1;min-width:0}
+.locrow .btn{padding:0 20px;box-shadow:3px 3px 0 var(--ink);font-size:.95rem}
+.hint{font-size:.85rem;color:#5b4a6a;margin:6px 0 0}
+.res{list-style:none;margin:8px 0 0;padding:0;border:2px solid var(--ink);background:#fff}
+.res li+li{border-top:1px solid #d8c9b0}
+.res button{display:block;width:100%;text-align:right;background:none;border:0;padding:10px 14px;font-size:.95rem;color:var(--ink);cursor:pointer;line-height:1.4}
+.res button:hover,.res button:focus{background:var(--yellow);outline:0}
+.picked{margin:10px 0 0;padding:10px 14px;background:var(--ink);color:var(--cream);font-size:.95rem}
+.picked b{color:var(--yellow)}
+.sum{margin-top:26px;border-top:3px solid var(--ink);padding-top:12px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:.98rem}
+.sum .tot{font-size:1.7rem;font-weight:700;border-top:2px dashed var(--ink);margin-top:8px;padding-top:10px}
+.sum .tot b{color:var(--red)}
+.note{font-size:.82rem;color:#5b4a6a;margin:10px 0 0}
+#sendmsg{color:var(--red);font-weight:700;margin-top:10px;min-height:1.4em}
+.hp{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.thanks{text-align:center;font-size:1.3rem;font-weight:700}
+
+footer{background:var(--ink);text-align:center;color:var(--cream);opacity:.75;padding:32px 16px 44px;font-size:.85rem}
+
+/* ===== לייטבוקס ===== */
+#lb{position:fixed;inset:0;background:rgba(14,5,22,.94);display:none;align-items:center;justify-content:center;z-index:200;padding:12px;direction:ltr}
+#lb img{max-width:100%;max-height:100%;border:3px solid var(--cream)}
+#lb button{position:absolute;top:50%;transform:translateY(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--ink);font-size:1.8rem;line-height:1;padding:8px 14px;cursor:pointer;font-family:var(--font)}
+#lb #x{top:14px;right:14px;transform:none;font-size:1.3rem;padding:6px 12px}
+#top{position:fixed;left:16px;bottom:16px;z-index:150;width:46px;height:46px;padding:0;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.4rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  .frame{max-width:340px;margin:10px auto 26px}
+  .row2{gap:10px}.tbox input{font-size:1.4rem}
+  .hero-btns{gap:12px}.btn{padding:14px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slides img,.slides img.on{transition:opacity 1s;transform:none}
+}
+</style></head><body>
+
+<!-- ===== פתיחה ===== -->
+<header id="hero">
+  <div class="slides" id="heroSlides"></div>
+  <div class="bar" id="heroBar"></div>
+  <div class="hero-in">
+    <h1>Tomer Barash Biram</h1>
+    <p class="sub">an alternative photographer</p>
+    <div class="hero-btns">
+      <a class="btn" href="#about">about me</a>
+      <a class="btn o" href="#gallery">gallery</a>
+      <a class="btn r" href="#book">book now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== עליי ===== -->
+<section id="about" class="blk"><div class="wrap">
+  <div class="about">
+    <div class="frame"><div class="slides" id="aboutSlides"></div></div>
+    <div class="txt">
+      <h2>תומר ברש בירם<br>צלם אלטרנטיבי</h2>
+      <p>היי אני תומר צלם אלטרנטיבי בן 19, מצלם בעיקר הופעות אבל לא רק, בסגנון אלטרנטיבי ואשמח לצלם אתכם באירוע הבא שלכם.</p>
+      <a class="btn r" href="#book">book now</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== גלריה ===== -->
+<section id="gallery" class="blk"><div class="wrap">
+  <div class="gal-top">
+    <h2 id="wtitle">גלריה</h2>
+    <button class="btn ghost" id="back" hidden>→ חזרה לאלבומים</button>
+  </div>
+  <div id="albums" class="albums"></div>
+  <div id="grid"></div>
+  <div id="empty" class="empty" hidden>התמונות בדרך. חזרו בקרוב.</div>
+  <button class="btn o" id="more" hidden>טען עוד תמונות</button>
+</div></section>
+
+<!-- ===== הזמנה ===== -->
+<section id="book" class="blk"><div class="wrap">
+  <div class="head"><h2>הזמנת צילום</h2></div>
+  <div class="card">
+  <form name="booking" id="f">
+    <input class="hp" name="bot-field" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="location_label" id="h_loc">
+    <input type="hidden" name="lat" id="h_lat"><input type="hidden" name="lon" id="h_lon">
+    <input type="hidden" name="distance_km" id="h_km">
+    <input type="hidden" name="duration_hours" id="h_dur">
+    <input type="hidden" name="estimated_price" id="h_price">
+
+    <label for="dt">תאריך הצילום</label>
+    <input id="dt" name="date" type="date" required>
+
+    <label>שעות הצילום</label>
+    <div class="row2">
+      <div class="tbox"><span>התחלה</span><input id="t1" name="start_time" type="time" value="18:00" required></div>
+      <div class="tbox"><span>סיום</span><input id="t2" name="end_time" type="time" value="20:00" required></div>
+    </div>
+    <p id="durtxt" class="durtxt"></p>
+
+    <label for="q">איפה הצילום?</label>
+    <div class="locrow">
+      <input id="q" type="text" autocomplete="off" placeholder="כתובת, יישוב או שם מקום (למשל: חיפה)">
+      <button class="btn p" type="button" id="qgo">חיפוש</button>
+    </div>
+    <p class="hint">לחצו על חיפוש (או Enter) ובחרו את המקום הנכון מהרשימה.</p>
+    <ul class="res" id="res" hidden></ul>
+
+    <div class="sum">
+      <div class="tot"><span>הערכת מחיר</span><b id="tot">–</b></div>
+    </div>
+    <p class="note">*המחיר הינו הערכה כללית. מחיר מדויק יישלח במייל / סמס / וואטסאפ.</p>
+
+    <label for="nm">שם מלא</label><input id="nm" name="name" required autocomplete="name">
+    <label for="ct">טלפון או אימייל</label><input id="ct" name="contact" required>
+    <p style="margin:24px 0 0"><button class="btn o" id="send" type="submit" style="width:100%">שליחת בקשה</button></p>
+    <p id="sendmsg" role="status"></p>
+  </form>
+  </div>
+</div></section>
+
+<footer>© כל הזכויות שמורות · כל התמונות מוגנות בזכויות יוצרים</footer>
+
+<div id="lb"><button id="prev" style="left:8px" aria-label="הקודמת">‹</button><img alt=""><button id="next" style="right:8px" aria-label="הבאה">›</button><button id="x" aria-label="סגירה">✕</button></div>
+<button id="top" aria-label="למעלה">↑</button>
+
+<script>
+/* ===== הגדרות ===== */
+var SHOOT_RATE=80, TRAVEL_RATE=30;      /* ש"ח לשעת צילום / לשעת נסיעה (הלוך וחזור) */
+var ORIGIN={lat:32.59528,lon:35.15833}; /* מדרך עוז */
+var FORM_KEY="d03bd117-9002-47ec-b756-b10b748a2374";    /* מפתח Web3Forms – מקבלים במייל מ-web3forms.com */
+var SLIDE_MS=3000;                      /* זמן בין תמונות */
+var ABOUT_ALBUM="צילומים אישיים";       /* האלבום שממנו נלקחות התמונות בסקשן "עליי" (אם לא קיים – מכל האלבומים) */
+var HERO_COUNT=12, ABOUT_COUNT=8;
+/* ================== */
+var $=function(i){return document.getElementById(i)};
+var enc=encodeURIComponent;
+function base(a){return "photos/"+(a.folder?enc(a.folder)+"/":"")}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ===== מצגת (החלפה כל SLIDE_MS) ===== */
+function Slider(box,urls,ms,bar){
+  var els=[],shownI=-1,target=-1,vis=true;
+  if(!urls.length)return;
+  function ensure(k){if(!els[k]){var im=new Image();im.alt="";im.decoding="async";im.src=urls[k];box.appendChild(im);els[k]=im}return els[k]}
+  function restartBar(){if(!bar)return;bar.style.animation="none";void bar.offsetWidth;bar.style.animation="fill "+ms+"ms linear forwards"}
+  function show(k){
+    var im=ensure(k);
+    function go(){if(els[shownI])els[shownI].classList.remove("on");im.classList.add("on");shownI=k;restartBar();if(urls.length>1)ensure((k+1)%urls.length)}
+    if(im.complete&&im.naturalWidth)go();else{im.onload=go}
+  }
+  function next(){target=(target+1)%urls.length;show(target)}
+  next();
+  if(urls.length>1)setInterval(function(){if(vis&&!document.hidden)next()},ms);
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box);
+}
+/* מסנן כפילויות "Edited" – משאיר את הערוכה */
+function dedupe(ph){
+  var key=function(n){return n.replace(/\.jpg$/i,"").replace(/ Edited( \d+)?$/,"")},m={};
+  ph.forEach(function(p){var k=p.album+"/"+key(p.name);if(!m[k]||/Edited/.test(p.name))m[k]=p});
+  return Object.keys(m).map(function(k){return m[k]});
+}
+function pick(albs,landscape,max){
+  var per=albs.map(function(a){return shuffle(dedupe(a.photos.filter(function(p){return landscape?p.w>p.h:p.h>p.w}).map(function(p){return{album:a.folder,name:p.name,a:a}})))});
+  var out=[],more=true;
+  while(out.length<max&&more){more=false;per.forEach(function(l){if(l.length&&out.length<max){out.push(l.shift());more=true}})}
+  return shuffle(out).map(function(p){return base(p.a)+"full/"+enc(p.name)});
+}
+
+/* ===== גלריה ===== */
+var albums=[],cur=null,list=[],shown=0,idx=0,STEP=60;
+fetch("photos.json").then(function(r){return r.json()}).then(function(j){
+  albums=Array.isArray(j)?[{name:"",folder:"",cover:j[0]&&j[0].name,photos:j}]:(j.albums||[]);
+  albums=albums.filter(function(a){return a.photos&&a.photos.length});
+  if(!albums.length){$("empty").hidden=false;return}
+  var wide=innerWidth>innerHeight*.9;
+  var heroUrls=pick(albums,wide,HERO_COUNT);
+  if(heroUrls.length<4)heroUrls=pick(albums,!wide,HERO_COUNT);
+  Slider($("heroSlides"),heroUrls,SLIDE_MS,$("heroBar"));
+  var pa=albums.filter(function(a){return a.name===ABOUT_ALBUM});
+  Slider($("aboutSlides"),pick(pa.length?pa:albums,false,ABOUT_COUNT),SLIDE_MS);
+  if(albums.length===1)showAlbum(0);else showAlbums();
+}).catch(function(){$("empty").hidden=false});
+
+function showAlbums(){
+  cur=null;$("grid").style.display="none";$("more").hidden=true;$("back").hidden=true;$("wtitle").textContent="גלריה";
+  var box=$("albums");box.style.display="grid";box.innerHTML="";
+  albums.forEach(function(a,i){
+    var d=document.createElement("div");d.className="album";
+    var im=document.createElement("img");im.loading="lazy";im.alt=a.name;im.src=base(a)+"thumb/"+enc(a.cover||a.photos[0].name);
+    var l=document.createElement("div");l.className="lbl";l.textContent=a.name;
+    var c=document.createElement("small");c.textContent=a.photos.length+" תמונות";l.appendChild(c);
+    d.appendChild(im);d.appendChild(l);d.onclick=function(){showAlbum(i);$("gallery").scrollIntoView()};
+    box.appendChild(d)});
+}
+function showAlbum(i){
+  cur=albums[i];list=cur.photos;shown=0;
+  $("albums").style.display="none";$("grid").style.display="";$("grid").innerHTML="";
+  $("wtitle").textContent=cur.name||"גלריה";$("back").hidden=albums.length<2;
+  render();
+}
+$("back").onclick=function(){showAlbums();$("gallery").scrollIntoView()};
+function render(){
+  var g=$("grid"),end=Math.min(list.length,shown+STEP);
+  for(var i=shown;i<end;i++){(function(i,p){
+    var d=document.createElement("div");d.className="ph";
+    var im=document.createElement("img");im.loading="lazy";im.decoding="async";im.alt="";im.width=p.w;im.height=p.h;im.src=base(cur)+"thumb/"+enc(p.name);
+    d.appendChild(im);d.onclick=function(){openLb(i)};g.appendChild(d)})(i,list[i])}
+  shown=end;$("more").hidden=shown>=list.length;
+}
+$("more").onclick=render;
+function openLb(i){idx=(i+list.length)%list.length;$("lb").getElementsByTagName("img")[0].src=base(cur)+"full/"+enc(list[idx].name);$("lb").style.display="flex"}
+function closeLb(){$("lb").style.display="none"}
+$("lb").onclick=function(e){if(e.target===this)closeLb()};
+$("x").onclick=closeLb;
+var tx=0;$("lb").addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+$("lb").addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLb(d<0?idx+1:idx-1)},{passive:true});
+$("prev").onclick=function(){openLb(idx-1)};$("next").onclick=function(){openLb(idx+1)};
+document.addEventListener("keydown",function(e){if($("lb").style.display!=="flex")return;
+  if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")openLb(idx-1);if(e.key==="ArrowRight")openLb(idx+1)});
+
+/* כפתור חזרה למעלה */
+addEventListener("scroll",function(){$("top").classList.toggle("show",scrollY>innerHeight*.8)},{passive:true});
+$("top").onclick=function(){scrollTo({top:0})};
+
+/* ===== הזמנה: מיקום (OpenStreetMap) + מרחק + מחיר ===== */
+var place=null,route=null;
+var today=new Date();today=today.getFullYear()+"-"+("0"+(today.getMonth()+1)).slice(-2)+"-"+("0"+today.getDate()).slice(-2);
+$("dt").min=today;
+
+function durLabel(m){var h=Math.floor(m/60),r=m%60,a=[];
+  if(h===1)a.push("שעה");else if(h===2)a.push("שעתיים");else if(h>2)a.push(h+" שעות");
+  if(r)a.push(r+" דקות");return a.join(" ו-")}
+function getDur(){var a=$("t1").value.split(":"),b=$("t2").value.split(":");if(a.length<2||b.length<2)return 0;
+  var d=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(d<=0)d+=1440;return d}
+document.querySelectorAll(".tbox").forEach(function(b){b.addEventListener("click",function(e){var i=b.querySelector("input");if(e.target!==i){try{i.showPicker()}catch(_){i.focus()}}})});
+
+function haversine(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,
+  h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function timeout(ms){var c=new AbortController();setTimeout(function(){c.abort()},ms);return c.signal}
+
+function search(){
+  var q=$("q").value.trim();if(q.length<2)return;
+  var res=$("res");res.hidden=false;res.innerHTML="<li><button type='button' disabled>מחפש…</button></li>";
+  fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=il&accept-language=he&q="+enc(q),{signal:timeout(10000)})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(rows){
+      res.innerHTML="";
+      if(!rows.length){res.innerHTML="<li><button type='button' disabled>לא נמצאו תוצאות. נסו לכתוב אחרת.</button></li>";return}
+      rows.forEach(function(r){
+        var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=r.display_name;
+        b.onclick=function(){choose({lat:+r.lat,lon:+r.lon,label:r.display_name})};
+        li.appendChild(b);res.appendChild(li)});
+    }).catch(function(){res.innerHTML="<li><button type='button' disabled>החיפוש לא זמין כרגע. נסו שוב בעוד רגע.</button></li>"});
+}
+$("qgo").onclick=search;
+$("q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();search()}});
+$("q").addEventListener("input",function(){place=null;route=null;$("res").hidden=true;calc()});
+
+function choose(p){
+  place=p;route=null;$("res").hidden=true;
+  $("q").value=p.label.split(",").slice(0,2).join(",").trim();
+  calc();
+  fetch("https://router.project-osrm.org/route/v1/driving/"+ORIGIN.lon+","+ORIGIN.lat+";"+p.lon+","+p.lat+"?overview=false",{signal:timeout(9000)})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){
+      if(!j.routes||!j.routes[0])throw 0;
+      if(place!==p)return;
+      route={km:j.routes[0].distance/1000,min:j.routes[0].duration/60,approx:false};done();
+    }).catch(function(){
+      if(place!==p)return;
+      var km=haversine(ORIGIN.lat,ORIGIN.lon,p.lat,p.lon)*1.35;
+      route={km:km,min:km/55*60,approx:true};done();
+    });
+  function done(){calc()}
+}
+
+var Q={};
+function calc(){
+  var dm=getDur(),dur=dm/60;
+  $("durtxt").textContent=dm?"משך הצילום: "+durLabel(dm):"";
+  Q.sc=Math.round(dur*SHOOT_RATE);
+  if(route&&dm){
+    Q.tc=Math.round(route.min*2/60*TRAVEL_RATE);Q.total=Q.sc+Q.tc;
+    $("tot").textContent="₪"+Q.total+"*";
+  }else{
+    Q.tc=null;Q.total=null;$("tot").textContent=place&&!route?"מחשב…":"–";
+  }
+  $("h_dur").value=dur;
+}
+["t1","t2"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!place||!route){$("sendmsg").textContent="נא לחפש ולבחור את מקום הצילום מהרשימה.";$("q").focus();return}
+  $("h_loc").value=place.label;$("h_lat").value=place.lat;$("h_lon").value=place.lon;
+  $("h_km").value=route.km.toFixed(1);$("h_price").value=Q.total;
+  $("sendmsg").textContent="";$("send").disabled=true;
+  if($("f").elements["bot-field"].value){$("f").innerHTML="<p class='thanks'>תודה! הבקשה נשלחה.</p>";return}
+  var contact=$("ct").value.trim(),isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  var body={access_key:FORM_KEY,subject:"בקשת צילום חדשה – "+$("nm").value.trim(),from_name:"אתר הצילום",
+    name:$("nm").value.trim(),contact:contact,date:$("dt").value,start_time:$("t1").value,end_time:$("t2").value,
+    duration_hours:$("h_dur").value,location:place.label,distance_km:route.km.toFixed(1)+" (כיוון אחד, ממדרך עוז)",
+    estimated_price:"₪"+Q.total,map:"https://www.openstreetmap.org/?mlat="+place.lat+"&mlon="+place.lon+"#map=14/"+place.lat+"/"+place.lon};
+  if(isMail)body.replyto=contact;
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j.success)throw j.message||"error";$("f").innerHTML="<p class='thanks'>תודה! הבקשה נשלחה.<br>מחיר מדויק יישלח אליכם בהקדם.</p>"})
+    .catch(function(e){$("send").disabled=false;$("sendmsg").textContent="משהו השתבש. נסו שוב.";if(window.console)console.log("form error:",e)});
+});
+</script>
+</body></html>
