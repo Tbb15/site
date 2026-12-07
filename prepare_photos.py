@@ -1,5 +1,5 @@
 """Turns your big originals into web-sized photos, organised in albums,
-and makes sure the whole 'site' folder stays under a size budget (default 9.5 MB).
+and makes sure the whole 'site' folder stays under a size budget (default 40 MB).
 
 Usage:  pip install pillow   then   python prepare_photos.py
 
@@ -18,10 +18,10 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 Image.MAX_IMAGE_PIXELS = None
-BUDGET_MB = 9.5                       # change if you want a different limit
+BUDGET_MB = 40                        # Netlify Drop works best under ~50 MB total; lower it if you want
 src, site = Path("originals"), Path("site")
 out = site / "photos"
-exts = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
+exts = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".jfif"}
 
 # (full max px, full quality, thumb max px, thumb quality) - best first
 PRESETS = [
@@ -34,11 +34,20 @@ PRESETS = [
 ]
 
 
-def files_in(d):
-    fs = [f for f in sorted(d.iterdir()) if f.is_file() and f.suffix.lower() in exts]
-    stems = {f.stem for f in fs}
+ignored, dupes = {}, [0]
+
+
+def files_in(d, deep=True):
+    allf = sorted(f for f in (d.rglob("*") if deep else d.iterdir()) if f.is_file())
+    for f in allf:
+        if f.suffix.lower() not in exts:
+            ignored[f.suffix.lower() or "(no extension)"] = ignored.get(f.suffix.lower() or "(no extension)", 0) + 1
+    fs = [f for f in allf if f.suffix.lower() in exts]
+    stems = {f.parent / f.stem for f in fs}
     # drop the un-edited original when an "<name> Edited" version exists
-    return [f for f in fs if not any(s.startswith(f.stem + " Edited") for s in stems)]
+    keep = [f for f in fs if not any(str(s).startswith(str(f.parent / f.stem) + " Edited") for s in stems)]
+    dupes[0] += len(fs) - len(keep)
+    return keep
 
 
 def clean(n):
@@ -59,8 +68,11 @@ def load(f):
     return ImageOps.exif_transpose(im).convert("RGB")
 
 
-sources = [(d.name, clean(d.name), files_in(d)) for d in sorted(src.iterdir()) if d.is_dir()]
-root = files_in(src)
+# folder names on the site are plain ASCII (album-1, album-2...) so zips/uploads never garble Hebrew names;
+# the real (Hebrew) album name is still shown on the site.
+sources = [(f"album-{i}", clean(d.name), files_in(d))
+           for i, d in enumerate([d for d in sorted(src.iterdir()) if d.is_dir()], 1)]
+root = files_in(src, deep=False)
 if root:
     sources.append(("general", "כללי", root))
 all_files = [f for _, _, fs in sources for f in fs]
@@ -71,6 +83,12 @@ if not all_files:
 other = sum(p.stat().st_size for p in site.rglob("*")
             if p.is_file() and out not in p.parents and p.name != "photos.json") if site.exists() else 0
 budget = BUDGET_MB * 1024 * 1024 - other - 60_000          # 60KB for photos.json + safety
+for _, t, fs in sources:
+    print(f"  album '{t}': {len(fs)} photos")
+if dupes[0]:
+    print(f"  (skipped {dupes[0]} un-edited originals that have an 'Edited' version)")
+if ignored:
+    print("  !! ignored files (not a supported photo type): " + ", ".join(f"{n} x {e}" for e, n in ignored.items()))
 print(f"{len(all_files)} photos, budget for photos: {budget/1e6:.1f} MB (other site files: {other/1e6:.2f} MB)")
 
 # 1) find the best preset that fits
@@ -118,4 +136,4 @@ for folder, title, files in sources:
 Path(site / "photos.json").write_text(json.dumps({"albums": albums}, ensure_ascii=False), encoding="utf-8")
 size = sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 print(f"\n{len(albums)} albums, {sum(len(a['photos']) for a in albums)} photos")
-print(f"Total size of 'site' folder: {size/1e6:.2f} MB  ({'OK' if size <= 10*1024*1024 else 'OVER 10 MB - remove some photos'})")
+print(f"Total size of 'site' folder: {size/1e6:.2f} MB  ({'OK' if size <= BUDGET_MB*1024*1024 else 'OVER BUDGET - remove some photos'})")
